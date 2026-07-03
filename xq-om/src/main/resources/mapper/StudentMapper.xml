@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.manager.StudentMapper">
+    <resultMap id="StudentResultMap" type="Student">
+        <id property="id" column="id"/>
+        <result property="studentNo" column="student_no"/>
+        <result property="name" column="name"/>
+        <result property="gender" column="gender"/>
+        <result property="age" column="age"/>
+        <result property="major" column="major"/>
+        <result property="phone" column="phone"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="StudentResultMap">
+        select id, student_no, name, gender, age, major, phone
+        from student
+        order by id
+    </select>
+
+    <select id="search" resultMap="StudentResultMap">
+        select id, student_no, name, gender, age, major, phone
+        from student
+        where 1 = 1
+        <if test="studentNo != null and studentNo != ''">
+            and student_no = #{studentNo}
+        </if>
+        <if test="name != null and name != ''">
+            and name like concat('%', #{name}, '%')
+        </if>
+        order by id
+    </select>
+
+    <select id="findById" parameterType="int" resultMap="StudentResultMap">
+        select id, student_no, name, gender, age, major, phone
+        from student
+        where id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="Student" useGeneratedKeys="true" keyProperty="id">
+        insert into student (student_no, name, gender, age, major, phone)
+        values (#{studentNo}, #{name}, #{gender}, #{age}, #{major}, #{phone})
+    </insert>
+
+    <update id="update" parameterType="Student">
+        update student
+        set student_no = #{studentNo},
+            name = #{name},
+            gender = #{gender},
+            age = #{age},
+            major = #{major},
+            phone = #{phone}
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="int">
+        delete from student
+        where id = #{id}
+    </delete>
+</mapper>
